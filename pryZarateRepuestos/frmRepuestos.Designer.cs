@@ -30,31 +30,32 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRepuestos));
             lblIngrsar = new Label();
-            label2 = new Label();
             lblOrigen = new Label();
             lblNumero = new Label();
             lblPrecio = new Label();
             lblDescripcion = new Label();
-            this.numPrecio = new NumericUpDown();
             numRepuesto = new NumericUpDown();
             lblMarca = new Label();
-            pnlIngresarpnlIngresar = new Panel();
-            cmbOrigen = new ComboBox();
+            pnlIngresar = new Panel();
+            numPrecio = new NumericUpDown();
             cmbMarca = new ComboBox();
+            cmbOrigen = new ComboBox();
             txtDescripcion = new TextBox();
             btnCargar = new Button();
             btnCancelar = new Button();
-            label1 = new Label();
-            textRepuestos = new TextBox();
+            lblConsultarDatos = new Label();
+            txtRepuestos = new TextBox();
             lblOrigenConsultar = new Label();
             lblMarcaConsultar = new Label();
             cmbMarcaConsultar = new ComboBox();
             pnlConsultar = new Panel();
-            lblRepuestosFiltrados = new Label();
+            optImportado = new RadioButton();
+            optNacional = new RadioButton();
             btnConsultar = new Button();
-            ((System.ComponentModel.ISupportInitialize)this.numPrecio).BeginInit();
+            lblRepuestosFiltrados = new Label();
             ((System.ComponentModel.ISupportInitialize)numRepuesto).BeginInit();
-            pnlIngresarpnlIngresar.SuspendLayout();
+            pnlIngresar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numPrecio).BeginInit();
             pnlConsultar.SuspendLayout();
             SuspendLayout();
             // 
@@ -67,15 +68,6 @@
             lblIngrsar.Size = new Size(153, 30);
             lblIngrsar.TabIndex = 0;
             lblIngrsar.Text = "Ingresar datos";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Nirmala UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(215, 86);
-            label2.Name = "label2";
-            label2.Size = new Size(0, 21);
-            label2.TabIndex = 2;
             // 
             // lblOrigen
             // 
@@ -117,14 +109,6 @@
             lblDescripcion.TabIndex = 6;
             lblDescripcion.Text = "Descripción";
             // 
-            // numPrecio
-            // 
-            this.numPrecio.BackColor = Color.SeaShell;
-            this.numPrecio.Location = new Point(76, 156);
-            this.numPrecio.Name = "numPrecio";
-            this.numPrecio.Size = new Size(120, 23);
-            this.numPrecio.TabIndex = 7;
-            // 
             // numRepuesto
             // 
             numRepuesto.BackColor = Color.SeaShell;
@@ -143,22 +127,39 @@
             lblMarca.TabIndex = 9;
             lblMarca.Text = "Marca";
             // 
-            // pnlIngresarpnlIngresar
+            // pnlIngresar
             // 
-            pnlIngresarpnlIngresar.Controls.Add(cmbMarca);
-            pnlIngresarpnlIngresar.Controls.Add(cmbOrigen);
-            pnlIngresarpnlIngresar.Controls.Add(numRepuesto);
-            pnlIngresarpnlIngresar.Controls.Add(lblMarca);
-            pnlIngresarpnlIngresar.Controls.Add(this.numPrecio);
-            pnlIngresarpnlIngresar.Controls.Add(lblOrigen);
-            pnlIngresarpnlIngresar.Controls.Add(lblDescripcion);
-            pnlIngresarpnlIngresar.Controls.Add(lblNumero);
-            pnlIngresarpnlIngresar.Controls.Add(lblPrecio);
-            pnlIngresarpnlIngresar.Controls.Add(txtDescripcion);
-            pnlIngresarpnlIngresar.Location = new Point(49, 51);
-            pnlIngresarpnlIngresar.Name = "pnlIngresarpnlIngresar";
-            pnlIngresarpnlIngresar.Size = new Size(328, 315);
-            pnlIngresarpnlIngresar.TabIndex = 10;
+            pnlIngresar.Controls.Add(numPrecio);
+            pnlIngresar.Controls.Add(cmbMarca);
+            pnlIngresar.Controls.Add(cmbOrigen);
+            pnlIngresar.Controls.Add(numRepuesto);
+            pnlIngresar.Controls.Add(lblMarca);
+            pnlIngresar.Controls.Add(lblOrigen);
+            pnlIngresar.Controls.Add(lblDescripcion);
+            pnlIngresar.Controls.Add(lblNumero);
+            pnlIngresar.Controls.Add(lblPrecio);
+            pnlIngresar.Controls.Add(txtDescripcion);
+            pnlIngresar.Location = new Point(49, 51);
+            pnlIngresar.Name = "pnlIngresar";
+            pnlIngresar.Size = new Size(328, 315);
+            pnlIngresar.TabIndex = 10;
+            // 
+            // numPrecio
+            // 
+            numPrecio.BackColor = Color.SeaShell;
+            numPrecio.Location = new Point(81, 155);
+            numPrecio.Name = "numPrecio";
+            numPrecio.Size = new Size(120, 23);
+            numPrecio.TabIndex = 14;
+            // 
+            // cmbMarca
+            // 
+            cmbMarca.BackColor = Color.SeaShell;
+            cmbMarca.FormattingEnabled = true;
+            cmbMarca.Location = new Point(81, 45);
+            cmbMarca.Name = "cmbMarca";
+            cmbMarca.Size = new Size(121, 23);
+            cmbMarca.TabIndex = 13;
             // 
             // cmbOrigen
             // 
@@ -169,15 +170,6 @@
             cmbOrigen.Size = new Size(121, 23);
             cmbOrigen.TabIndex = 12;
             // 
-            // cmbMarca
-            // 
-            cmbMarca.BackColor = Color.SeaShell;
-            cmbMarca.FormattingEnabled = true;
-            cmbMarca.Location = new Point(81, 46);
-            cmbMarca.Name = "cmbMarca";
-            cmbMarca.Size = new Size(121, 23);
-            cmbMarca.TabIndex = 13;
-            // 
             // txtDescripcion
             // 
             txtDescripcion.BackColor = Color.SeaShell;
@@ -187,7 +179,6 @@
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(280, 75);
             txtDescripcion.TabIndex = 11;
-            txtDescripcion.Text = "Añade una descripción";
             // 
             // btnCargar
             // 
@@ -200,6 +191,7 @@
             btnCargar.TabIndex = 11;
             btnCargar.Text = "Cargar";
             btnCargar.UseVisualStyleBackColor = false;
+            btnCargar.Click += btnCargar_Click;
             // 
             // btnCancelar
             // 
@@ -212,27 +204,28 @@
             btnCancelar.TabIndex = 12;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
+            btnCancelar.Click += btnCancelar_Click;
             // 
-            // label1
+            // lblConsultarDatos
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Nirmala UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(450, 33);
-            label1.Name = "label1";
-            label1.Size = new Size(167, 30);
-            label1.TabIndex = 13;
-            label1.Text = "Consultar datos";
+            lblConsultarDatos.AutoSize = true;
+            lblConsultarDatos.Font = new Font("Nirmala UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblConsultarDatos.Location = new Point(450, 33);
+            lblConsultarDatos.Name = "lblConsultarDatos";
+            lblConsultarDatos.Size = new Size(167, 30);
+            lblConsultarDatos.TabIndex = 13;
+            lblConsultarDatos.Text = "Consultar datos";
             // 
-            // textRepuestos
+            // txtRepuestos
             // 
-            textRepuestos.BackColor = Color.SeaShell;
-            textRepuestos.ForeColor = SystemColors.WindowFrame;
-            textRepuestos.Location = new Point(783, 86);
-            textRepuestos.Multiline = true;
-            textRepuestos.Name = "textRepuestos";
-            textRepuestos.Size = new Size(252, 280);
-            textRepuestos.TabIndex = 11;
-            textRepuestos.Text = "Respuestos filtrados";
+            txtRepuestos.BackColor = Color.SeaShell;
+            txtRepuestos.ForeColor = SystemColors.WindowFrame;
+            txtRepuestos.Location = new Point(783, 86);
+            txtRepuestos.Multiline = true;
+            txtRepuestos.Name = "txtRepuestos";
+            txtRepuestos.Size = new Size(252, 280);
+            txtRepuestos.TabIndex = 11;
+            txtRepuestos.Text = "Respuestos filtrados";
             // 
             // lblOrigenConsultar
             // 
@@ -258,13 +251,15 @@
             // 
             cmbMarcaConsultar.BackColor = Color.SeaShell;
             cmbMarcaConsultar.FormattingEnabled = true;
-            cmbMarcaConsultar.Location = new Point(81, 46);
+            cmbMarcaConsultar.Location = new Point(81, 44);
             cmbMarcaConsultar.Name = "cmbMarcaConsultar";
             cmbMarcaConsultar.Size = new Size(121, 23);
             cmbMarcaConsultar.TabIndex = 13;
             // 
             // pnlConsultar
             // 
+            pnlConsultar.Controls.Add(optImportado);
+            pnlConsultar.Controls.Add(optNacional);
             pnlConsultar.Controls.Add(btnConsultar);
             pnlConsultar.Controls.Add(cmbMarcaConsultar);
             pnlConsultar.Controls.Add(lblMarcaConsultar);
@@ -274,15 +269,27 @@
             pnlConsultar.Size = new Size(328, 315);
             pnlConsultar.TabIndex = 14;
             // 
-            // lblRepuestosFiltrados
+            // optImportado
             // 
-            lblRepuestosFiltrados.AutoSize = true;
-            lblRepuestosFiltrados.Font = new Font("Nirmala UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRepuestosFiltrados.Location = new Point(783, 51);
-            lblRepuestosFiltrados.Name = "lblRepuestosFiltrados";
-            lblRepuestosFiltrados.Size = new Size(201, 30);
-            lblRepuestosFiltrados.TabIndex = 15;
-            lblRepuestosFiltrados.Text = "Repuestos filtrados";
+            optImportado.AutoSize = true;
+            optImportado.Location = new Point(81, 109);
+            optImportado.Name = "optImportado";
+            optImportado.Size = new Size(81, 19);
+            optImportado.TabIndex = 18;
+            optImportado.TabStop = true;
+            optImportado.Text = "Importado";
+            optImportado.UseVisualStyleBackColor = true;
+            // 
+            // optNacional
+            // 
+            optNacional.AutoSize = true;
+            optNacional.Location = new Point(81, 84);
+            optNacional.Name = "optNacional";
+            optNacional.Size = new Size(72, 19);
+            optNacional.TabIndex = 17;
+            optNacional.TabStop = true;
+            optNacional.Text = "Nacional";
+            optNacional.UseVisualStyleBackColor = true;
             // 
             // btnConsultar
             // 
@@ -295,6 +302,17 @@
             btnConsultar.TabIndex = 16;
             btnConsultar.Text = "Consultar";
             btnConsultar.UseVisualStyleBackColor = false;
+            btnConsultar.Click += btnConsultar_Click;
+            // 
+            // lblRepuestosFiltrados
+            // 
+            lblRepuestosFiltrados.AutoSize = true;
+            lblRepuestosFiltrados.Font = new Font("Nirmala UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRepuestosFiltrados.Location = new Point(783, 51);
+            lblRepuestosFiltrados.Name = "lblRepuestosFiltrados";
+            lblRepuestosFiltrados.Size = new Size(201, 30);
+            lblRepuestosFiltrados.TabIndex = 15;
+            lblRepuestosFiltrados.Text = "Repuestos filtrados";
             // 
             // frmRepuestos
             // 
@@ -303,22 +321,22 @@
             BackColor = Color.MistyRose;
             ClientSize = new Size(1107, 494);
             Controls.Add(lblRepuestosFiltrados);
-            Controls.Add(label1);
+            Controls.Add(lblConsultarDatos);
             Controls.Add(btnCancelar);
             Controls.Add(btnCargar);
-            Controls.Add(textRepuestos);
-            Controls.Add(label2);
+            Controls.Add(txtRepuestos);
             Controls.Add(lblIngrsar);
-            Controls.Add(pnlIngresarpnlIngresar);
+            Controls.Add(pnlIngresar);
             Controls.Add(pnlConsultar);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmRepuestos";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Gestión de repuestos";
-            ((System.ComponentModel.ISupportInitialize)this.numPrecio).EndInit();
+            Text = " ";
+            Load += frmRepuestos_Load;
             ((System.ComponentModel.ISupportInitialize)numRepuesto).EndInit();
-            pnlIngresarpnlIngresar.ResumeLayout(false);
-            pnlIngresarpnlIngresar.PerformLayout();
+            pnlIngresar.ResumeLayout(false);
+            pnlIngresar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numPrecio).EndInit();
             pnlConsultar.ResumeLayout(false);
             pnlConsultar.PerformLayout();
             ResumeLayout(false);
@@ -328,7 +346,6 @@
         #endregion
 
         private Label lblIngrsar;
-        private Label label2;
         private Label lblOrigen;
         private Label lblNumero;
         private Label lblPrecio;
@@ -336,19 +353,22 @@
         private NumericUpDown numericUpDown1;
         private NumericUpDown numRepuesto;
         private Label lblMarca;
-        private Panel pnlIngresarpnlIngresar;
+        private Panel pnlIngresar;
         private ComboBox cmbOrigen;
         private ComboBox cmbMarca;
         private TextBox txtDescripcion;
         private Button btnCargar;
         private Button btnCancelar;
-        private Label label1;
-        private TextBox textRepuestos;
+        private Label lblConsultarDatos;
+        private TextBox txtRepuestos;
         private Label lblOrigenConsultar;
         private Label lblMarcaConsultar;
         private ComboBox cmbMarcaConsultar;
         private Panel pnlConsultar;
         private Label lblRepuestosFiltrados;
         private Button btnConsultar;
+        private RadioButton optImportado;
+        private RadioButton optNacional;
+        private NumericUpDown numPrecio;
     }
 }
