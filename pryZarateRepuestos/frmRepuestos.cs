@@ -19,10 +19,10 @@ namespace pryZarateRepuestos
         }
         public struct REPUESTO
         {
-            public string Marca;       // "P","F","R"
-            public string Origen;      // "N","I"
-            public int Numero;         // hasta 6 dígitos
-            public string Descripcion; // hasta 50 chars
+            public string Marca;     
+            public string Origen;    
+            public int Numero;       
+            public string Descripcion; 
             public float Precio;
         }
         const int MAX = 100;
@@ -71,25 +71,25 @@ namespace pryZarateRepuestos
             if (cmbMarca.SelectedIndex == -1)
             {
                 cmbMarca.BackColor = Color.LightCoral;
-                MessageBox.Show("Seleccione la marca (P, F o R).", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione la marca (P, F o R).", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             if (cmbOrigen.SelectedIndex == -1)
             {
                 cmbOrigen.BackColor = Color.LightCoral;
-                MessageBox.Show("Seleccione el origen (N o I).", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione el origen (N o I).", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
 
             int numero = (int)numRepuesto.Value;
             if (numero <= 0)
             {
-                MessageBox.Show("Ingrese un número de repuesto mayor que 0.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ingrese un número de repuesto mayor que 0.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             if (numero > 999999)
             {
-                MessageBox.Show("El número del repuesto debe tener máximo 6 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("El número del repuesto debe tener máximo 6 dígitos.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
 
@@ -97,13 +97,13 @@ namespace pryZarateRepuestos
             if (string.IsNullOrEmpty(desc))
             {
                 txtDescripcion.BackColor = Color.LightCoral;
-                MessageBox.Show("La descripción no puede estar vacía.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("La descripción no puede estar vacía.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
             if (desc.Length > 50)
             {
                 txtDescripcion.BackColor = Color.LightCoral;
-                MessageBox.Show("La descripción no puede superar 50 caracteres.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("La descripción no puede superar 50 caracteres.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
 
@@ -111,22 +111,20 @@ namespace pryZarateRepuestos
             if (precio <= 0f)
             {
                 numPrecio.BackColor = Color.LightCoral;
-                MessageBox.Show("Ingrese un precio mayor que 0.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ingrese un precio mayor que 0.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
-
             for (int i = 0; i < cantidad; i++)
             {
                 if (repuestos[i].Numero == numero)
                 {
-                    MessageBox.Show("Ya existe un repuesto con ese número.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ya existe un repuesto con ese número.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return false;
                 }
             }
 
             return ok;
         }
-
         private void btnCargar_Click(object sender, EventArgs e)
         {
             if (cantidad >= MAX)
@@ -135,10 +133,8 @@ namespace pryZarateRepuestos
                 btnCargar.Enabled = false;
                 return;
             }
-
             if (!ValidarDatos())
                 return;
-
             REPUESTO r = new REPUESTO
             {
                 Marca = cmbMarca.SelectedItem.ToString(),
@@ -147,21 +143,16 @@ namespace pryZarateRepuestos
                 Descripcion = txtDescripcion.Text.Trim(),
                 Precio = (float)numPrecio.Value
             };
-
             repuestos[cantidad] = r;
             cantidad++;
-
             MessageBox.Show($"Repuesto cargado. Total cargados: {cantidad}", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
             LimpiarCampos();
-
             if (cantidad == MAX)
             {
                 MessageBox.Show("Se completó la carga de 100 repuestos. No se permiten más ingresos.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 btnCargar.Enabled = false;
             }
         }
-
         private void LimpiarCampos()
         {
             cmbMarca.SelectedIndex = -1;
@@ -175,15 +166,13 @@ namespace pryZarateRepuestos
             txtDescripcion.BackColor = SystemColors.Window;
             numPrecio.BackColor = SystemColors.Window;
         }
-
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             if (cmbMarcaConsultar.SelectedIndex == -1)
             {
-                MessageBox.Show("Seleccione la marca (P, F o R) en el panel de consulta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione la marca (P, F o R) en el panel de consulta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Infomation);
                 return;
             }
-
             string marcaConsulta = cmbMarcaConsultar.SelectedItem.ToString();
             string origenConsulta = null;
             if (optNacional.Checked) origenConsulta = "N";
@@ -191,10 +180,9 @@ namespace pryZarateRepuestos
 
             if (origenConsulta == null)
             {
-                MessageBox.Show("Seleccione el origen (Nacional o Importado) en el panel de consulta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione el origen (Nacional o Importado) en el panel de consulta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-
             txtRepuestos.Clear();
             bool encontrado = false;
             for (int i = 0; i < cantidad; i++)
@@ -205,11 +193,9 @@ namespace pryZarateRepuestos
                     encontrado = true;
                 }
             }
-
             if (!encontrado)
                 txtRepuestos.Text = "No se encontraron repuestos con esos criterios.";
         }
-
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
